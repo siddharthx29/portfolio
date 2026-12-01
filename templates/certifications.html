@@ -1,74 +1,49 @@
 {% extends "base.html" %}
 
-{% block title %}SYS.MV // Professional Certifications & Credentials{% endblock %}
+{% block title %}Certifications — Siddharth MV{% endblock %}
 
 {% block content %}
+<div class="container page-shell">
 
-<div class="page-header-container">
-    <div class="section-badge">// ACCREDITED LEARNING & CREDENTIALS</div>
-    <h1 class="page-main-title">VERIFIED <span class="accent-yellow-text">CERTIFICATIONS</span></h1>
-    <p class="page-subtitle">
-        Industry and platform certifications validating technical competence across DevOps, UI/UX design, and full-stack software development.
-    </p>
-    <div class="cert-header-actions">
-        <a href="{{ drive_link }}" target="_blank" rel="noopener noreferrer" class="btn-drive-action" title="Open Google Drive Certifications Archive">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-            </svg>
-            <span>[ EXPLORE_ALL_CERTIFICATES_DRIVE ] ↗</span>
+    <header class="page-intro">
+        <div class="page-intro-text">
+            <span class="eyebrow">Credentials</span>
+            <h1 class="page-title">Verified <span class="italic-serif">certifications</span></h1>
+            <p class="page-lead">
+                Accredited coursework and internships across DevOps, UI/UX design, data analytics, and full-stack web engineering.
+            </p>
+        </div>
+
+        <a href="{{ drive_link }}" target="_blank" rel="noopener noreferrer" class="btn-outline">
+            <span>Google Drive Archive</span>
+            <span aria-hidden="true">&nearr;</span>
         </a>
-    </div>
-</div>
+    </header>
 
-<div class="certifications-grid">
-    {% for c in certifications %}
-    <div class="certification-glass-card">
-        
-        <!-- Top bar with Domain Badge & Verified mark -->
-        <div class="cert-meta-bar">
-            <span class="cert-domain-badge">[ {{ c.badge|upper }} ]</span>
-            <span class="cert-verified-tag" title="Verified Certification">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                <span>VERIFIED</span>
-            </span>
-        </div>
+    <div class="certs-grid">
+        {% for c in certifications %}
+        <article class="cert-card">
+            <div>
+                <div class="cert-top">
+                    <span class="cert-badge">{{ c.badge }}</span>
+                    <span class="cert-date-tag">{{ c.date }}</span>
+                </div>
 
-        <!-- Title & Issuer -->
-        <div class="cert-info">
-            <h3 class="cert-title">{{ c.title }}</h3>
-            <div class="cert-issuer-row">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                </svg>
-                <span class="cert-issuer">{{ c.issuer }}</span>
+                <h2 class="cert-name" style="margin-top: 14px;">{{ c.title }}</h2>
+                <div class="cert-issuer-name">{{ c.issuer }}</div>
+                <p class="cert-summary" style="margin-top: 12px;">{{ c.desc }}</p>
             </div>
-        </div>
 
-        <!-- Description / Syllabus focus -->
-        <p class="cert-desc">{{ c.desc }}</p>
-
-        <!-- Date completed & Drive link -->
-        <div class="cert-footer">
-            <div class="cert-date">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                </svg>
-                <span>{{ c.date }}</span>
+            <div class="cert-bottom">
+                <span class="cert-verified">&bull; Verified</span>
+                <a href="{{ c.drive_link }}" target="_blank" rel="noopener noreferrer" class="text-link">
+                    <span>View Certificate</span>
+                    <span aria-hidden="true">&nearr;</span>
+                </a>
             </div>
-            
-            <a href="{{ c.drive_link or drive_link }}" target="_blank" rel="noopener noreferrer" class="cert-action-link" title="Open certificate in Google Drive">
-                <span>[ VIEW_CERTIFICATE ] ↗</span>
-            </a>
-        </div>
-
+        </article>
+        {% endfor %}
     </div>
-    {% endfor %}
-</div>
 
+</div>
 {% endblock %}

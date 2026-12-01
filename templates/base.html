@@ -4,127 +4,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Siddharth MV - Full Stack Developer & UI/UX Designer. High-performance software engineering, modern web applications, and intuitive design systems.">
-    <title>{% block title %}SYS.MV // Siddharth MV – Engineering Digital Reality{% endblock %}</title>
+    <meta name="description" content="Siddharth MV — Full Stack Developer & UI/UX Designer. Crafting scalable web software and human-centered design systems.">
+    <title>{% block title %}Siddharth MV — Full Stack Developer &amp; UI/UX Designer{% endblock %}</title>
 
-    <!-- Google Fonts: Outfit (Headings), JetBrains Mono (HUD/Code), Inter (Body) -->
+    <!-- Google Fonts: Syne (Display), Instrument Serif (Editorial Italic), Plus Jakarta Sans (Body), JetBrains Mono (Metadata) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Three.js for 3D Cyber Wireframe Visualization -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-    <!-- Cyber-HUD Stylesheet (Google Stitch Yellow, White & Grey Theme) -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}?v=5">
+    <!-- Editorial Studio Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}?v=6">
+    {% block extra_head %}{% endblock %}
 </head>
 
 <body>
-    <!-- Ambient Cyber Glow Overlays -->
-    <div class="ambient-glow glow-top-left" aria-hidden="true"></div>
-    <div class="ambient-glow glow-bottom-right" aria-hidden="true"></div>
-    <div class="ambient-glow glow-center" aria-hidden="true"></div>
+    <!-- Subtle Studio Film-Grain Overlay -->
+    <div class="studio-grain" aria-hidden="true"></div>
 
-    <!-- HUD Header Navigation -->
-    <header class="glass-header">
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+    <!-- Minimalist Fixed Header -->
+    <header class="site-header" id="siteHeader">
         <nav class="navbar">
-            <a href="{{ url_for('index') }}" class="brand-logo" aria-label="Siddharth MV Home">
-                <span class="logo-dot"></span>
-                <span>SYS.<span class="logo-tag">MV</span></span>
+            <a href="{{ url_for('index') }}" class="brand-wordmark" aria-label="Siddharth MV Home">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span>Siddharth MV</span>
             </a>
 
-            <div class="nav-menu" id="navMenu">
-                <a href="{{ url_for('index') }}" class="nav-item {% if active_page == 'home' %}active{% endif %}">
-                    <span class="nav-idx">01 //</span> HOME
-                </a>
-                <a href="{{ url_for('projects') }}" class="nav-item {% if active_page == 'projects' %}active{% endif %}">
-                    <span class="nav-idx">02 //</span> PROJECTS
-                </a>
-                <a href="{{ url_for('skills') }}" class="nav-item {% if active_page == 'skills' %}active{% endif %}">
-                    <span class="nav-idx">03 //</span> SKILLS
-                </a>
-                <a href="{{ url_for('certifications') }}" class="nav-item {% if active_page == 'certifications' %}active{% endif %}">
-                    <span class="nav-idx">04 //</span> CERTIFICATIONS
-                </a>
-                <a href="{{ url_for('contact') }}" class="nav-item {% if active_page == 'contact' %}active{% endif %}">
-                    <span class="nav-idx">05 //</span> ABOUT
-                </a>
-                <a href="{{ url_for('download_pdf') }}" class="nav-cta-btn" title="Download UI Screenshots & Traceability Report (PDF)">
-                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="7 10 12 15 17 10"></polyline>
-                        <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                    <span>[ UI_REPORT_PDF ]</span>
+            <div class="nav-links" id="navMenu">
+                <a href="{{ url_for('index') }}" class="nav-link {% if active_page == 'home' %}active{% endif %}">Home</a>
+                <a href="{{ url_for('projects') }}" class="nav-link {% if active_page == 'projects' %}active{% endif %}">Projects</a>
+                <a href="{{ url_for('skills') }}" class="nav-link {% if active_page == 'skills' %}active{% endif %}">Skills</a>
+                <a href="{{ url_for('certifications') }}" class="nav-link {% if active_page == 'certifications' %}active{% endif %}">Certifications</a>
+                <a href="{{ url_for('contact') }}" class="nav-link {% if active_page == 'contact' %}active{% endif %}">About</a>
+                <a href="https://github.com/siddharthx29" target="_blank" rel="noopener noreferrer" class="nav-ext-link">
+                    <span>GitHub</span>
+                    <span aria-hidden="true">&nearr;</span>
                 </a>
             </div>
 
-            <!-- Mobile Hamburger Toggle -->
-            <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
+            <button class="mobile-toggle" id="mobileNavToggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
             </button>
         </nav>
     </header>
 
-    <!-- Main Content -->
-    <main class="main-content-wrapper">
-        <div class="content-inner-container">
-            {% block content %}{% endblock %}
-        </div>
+    <!-- Page Content -->
+    <main class="main-content" id="mainContent">
+        {% block content %}{% endblock %}
+
+        <!-- Previous / Next Page Pager -->
+        {% set pages_order = [
+            ('home', url_for('index'), 'Home'),
+            ('projects', url_for('projects'), 'Projects'),
+            ('skills', url_for('skills'), 'Skills'),
+            ('certifications', url_for('certifications'), 'Certifications'),
+            ('contact', url_for('contact'), 'About & Contact')
+        ] %}
+        {% set ns = namespace(prev_item=none, next_item=none, found=false) %}
+        {% for slug, href, label in pages_order %}
+            {% if ns.found and ns.next_item is none %}
+                {% set ns.next_item = (href, label) %}
+            {% endif %}
+            {% if slug == active_page %}
+                {% set ns.found = true %}
+            {% elif not ns.found %}
+                {% set ns.prev_item = (href, label) %}
+            {% endif %}
+        {% endfor %}
+        {% if ns.found %}
+        <nav class="page-pager" aria-label="Page sequence navigation">
+            <div class="container page-pager-inner">
+                {% if ns.prev_item %}
+                <a href="{{ ns.prev_item[0] }}" class="pager-link pager-prev" data-page-nav="prev">
+                    <span class="pager-dir">&larr; Previous Page</span>
+                    <span class="pager-title">{{ ns.prev_item[1] }}</span>
+                </a>
+                {% else %}
+                <span></span>
+                {% endif %}
+
+                {% if ns.next_item %}
+                <a href="{{ ns.next_item[0] }}" class="pager-link pager-next" data-page-nav="next">
+                    <span class="pager-dir">Next Page &rarr;</span>
+                    <span class="pager-title">{{ ns.next_item[1] }}</span>
+                </a>
+                {% else %}
+                <a href="{{ url_for('index') }}" class="pager-link pager-next" data-page-nav="next">
+                    <span class="pager-dir">Back to Start &rarr;</span>
+                    <span class="pager-title">Home</span>
+                </a>
+                {% endif %}
+            </div>
+        </nav>
+        {% endif %}
     </main>
 
-    <!-- HUD Footer -->
-    <footer class="glass-footer">
-        <div class="footer-container">
-            <div class="footer-brand">
-                <div class="footer-logo">SYS.<span>MV</span></div>
-                <p class="footer-tagline">
-                    Engineering digital reality through scalable backend architectures, clean design systems, and delightful human-centric interfaces.
+    <!-- Editorial Footer -->
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div>
+                <a href="{{ url_for('index') }}" class="brand-wordmark">
+                    <span class="brand-dot" aria-hidden="true"></span>
+                    <span>Siddharth MV</span>
+                </a>
+                <p class="footer-statement">
+                    Full Stack Developer &amp; UI/UX Designer. Building reliable web applications and thoughtful interfaces.
                 </p>
             </div>
 
-            <div class="footer-links-group">
-                <h4>// NAVIGATION</h4>
-                <div class="footer-links-list">
-                    <a href="{{ url_for('index') }}">[ 01 ] Home</a>
-                    <a href="{{ url_for('projects') }}">[ 02 ] Featured Projects</a>
-                    <a href="{{ url_for('skills') }}">[ 03 ] Technical Skills</a>
-                    <a href="{{ url_for('certifications') }}">[ 04 ] Certifications</a>
-                    <a href="{{ url_for('contact') }}">[ 05 ] Contact & About</a>
+            <div>
+                <h4 class="footer-col-title">Index</h4>
+                <div class="footer-nav">
+                    <a href="{{ url_for('index') }}">Home</a>
+                    <a href="{{ url_for('projects') }}">Projects</a>
+                    <a href="{{ url_for('skills') }}">Skills</a>
+                    <a href="{{ url_for('certifications') }}">Certifications</a>
+                    <a href="{{ url_for('contact') }}">About &amp; Contact</a>
                 </div>
             </div>
 
-            <div class="footer-social-group">
-                <h4>// CONNECT</h4>
-                <div class="social-pills">
-                    <a href="https://github.com/siddharthx29" target="_blank" rel="noopener noreferrer" class="social-pill">
-                        <span>[ GITHUB ]</span>
-                    </a>
-                    <a href="https://www.figma.com/file/FVWgtwVkiyFNgGoT14e8Wj/Siddharth-Assignment" target="_blank" rel="noopener noreferrer" class="social-pill">
-                        <span>[ FIGMA ]</span>
-                    </a>
-                    <a href="mailto:nsb566@gmail.com" class="social-pill">
-                        <span>[ EMAIL ]</span>
-                    </a>
+            <div>
+                <h4 class="footer-col-title">Elsewhere</h4>
+                <div class="footer-nav">
+                    <a href="https://github.com/siddharthx29" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+                    <a href="https://www.figma.com/file/FVWgtwVkiyFNgGoT14e8Wj/Siddharth-Assignment" target="_blank" rel="noopener noreferrer">Figma &nearr;</a>
+                    <a href="mailto:nsb566@gmail.com">nsb566@gmail.com</a>
                 </div>
             </div>
         </div>
 
-        <div class="footer-bottom">
-            <div>SYS.MV // 2026 // BUILT WITH FLASK & CYBER-HUD PRECISION.</div>
-            <div>STATUS: ONLINE // ALL SYSTEMS NOMINAL</div>
+        <div class="footer-base">
+            <span>&copy; 2026 Siddharth MV</span>
+            <span>Rajagiri College</span>
         </div>
     </footer>
 
-    <!-- Interactive Scripts -->
-    <script src="{{ url_for('static', filename='js/three-wireframe.js') }}"></script>
     <script>
-        // Mobile Navigation Toggle
         const mobileNavToggle = document.getElementById('mobileNavToggle');
         const navMenu = document.getElementById('navMenu');
-        
+        const siteHeader = document.getElementById('siteHeader');
+
         if (mobileNavToggle && navMenu) {
             mobileNavToggle.addEventListener('click', () => {
                 const expanded = mobileNavToggle.getAttribute('aria-expanded') === 'true';
@@ -132,13 +154,24 @@
                 navMenu.classList.toggle('is-open');
             });
 
-            navMenu.querySelectorAll('.nav-item').forEach(item => {
-                item.addEventListener('click', () => {
+            navMenu.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
                     mobileNavToggle.setAttribute('aria-expanded', 'false');
                     navMenu.classList.remove('is-open');
                 });
             });
         }
+
+        window.addEventListener('scroll', () => {
+            if (siteHeader) {
+                siteHeader.classList.toggle('scrolled', window.scrollY > 24);
+            }
+        });
     </script>
+
+    <script src="{{ url_for('static', filename='js/scroll-fx.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/companion.js') }}"></script>
+    {% block extra_scripts %}{% endblock %}
 </body>
+
 </html>

@@ -11,6 +11,26 @@ app = Flask(__name__)
 # Curated, authentic projects data from GitHub repositories and Figma
 PROJECTS_DATA = [
     {
+        "id": "ridecompare",
+        "title": "RideCompare – Taxi Fare Comparison",
+        "category": "Full Stack",
+        "category_slug": "fullstack",
+        "is_featured": True,
+        "is_design": False,
+        "desc": "An urban ride-fare comparison platform calculating estimated fare ranges across Uber, Ola, Rapido, inDrive, Namma Yatri, Bolt, and local metered taxis using statutory rate cards and point-in-polygon geofencing.",
+        "long_desc": "RideCompare eliminates guesswork when comparing urban rides. Instead of scraping third-party apps, it computes transparent fare ranges from internal statutory rate-card models, applies 4-case availability geofencing across cities, and provides official deep links (uber://, ola://, rapido://, nammayatri://) sorted cheapest first.",
+        "tags": ["Python", "Geofencing", "Rate Card Engine", "REST API", "Deep Linking", "Web App"],
+        "figma_link": None,
+        "github_link": "https://github.com/siddharthx29/RideCompare-Taxi-Fare-Comparison-web-app",
+        "demo_link": "https://ridecompare.world/",
+        "highlights": [
+            "Zero-scraping architecture powered by statutory rate-card models and routing algorithms",
+            "Point-in-polygon geofencing with 4-case availability gating (app rides, metered-only, inter-city)",
+            "Official deep links into Uber, Ola, Rapido, Namma Yatri, and Bolt with web fallbacks",
+            "Live production deployment at ridecompare.world"
+        ]
+    },
+    {
         "id": "figma-uiux-assignment",
         "title": "Siddharth Assignment",
         "category": "UI/UX Design",
@@ -318,7 +338,8 @@ CERTIFICATIONS_DATA = [
 
 @app.route("/")
 def index():
-    return render_template("index.html", active_page="home")
+    featured_projects = [p for p in PROJECTS_DATA if p.get("is_featured")]
+    return render_template("index.html", featured_projects=featured_projects, active_page="home")
 
 @app.route("/projects")
 def projects():

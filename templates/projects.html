@@ -1,137 +1,236 @@
 {% extends "base.html" %}
 
-{% block title %}SYS.MV // Projects – Full Stack & UI/UX Systems{% endblock %}
+{% block title %}Projects — Siddharth MV{% endblock %}
 
 {% block content %}
+<div class="container page-shell">
 
-<div class="page-header-container">
-    <div class="section-badge">// CURATED CODEBASE & PROTOTYPES</div>
-    <h1 class="page-main-title">FEATURED <span class="accent-yellow-text">PROJECTS</span></h1>
-    <p class="page-subtitle">
-        A curated archive of full-stack web applications, open-source software, cloud utilities, and high-fidelity UI/UX design systems.
-    </p>
-</div>
+    <header class="page-intro">
+        <div class="page-intro-text">
+            <span class="eyebrow">Selected Work</span>
+            <h1 class="page-title">Projects &amp; <span class="italic-serif">systems</span></h1>
+            <p class="page-lead">
+                Production web applications, open-source software, developer utilities, and Figma UI/UX design systems.
+            </p>
+        </div>
+    </header>
 
-<!-- Project Filter Controls -->
-<div class="filter-container">
-    <div class="filter-pill-group">
+    <!-- Category Filters -->
+    <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
         {% for cat in categories %}
-        <button class="filter-btn {% if cat.slug == 'all' %}active{% endif %}" data-filter="{{ cat.slug }}">
-            [ {{ cat.name|upper }} ]
+        <button class="filter-tab {% if cat.slug == 'all' %}active{% endif %}" data-filter="{{ cat.slug }}" role="tab">
+            {{ cat.name }}
         </button>
         {% endfor %}
     </div>
-</div>
 
-<!-- Projects Grid -->
-<div class="projects-grid" id="projectsGrid">
-    {% for p in projects %}
-    <div class="project-glass-card" data-category="{{ p.category_slug }}">
-        
-        <!-- Card Top Bar: Category & Status Indicators -->
-        <div class="card-meta-bar">
-            <span class="category-badge {% if p.is_design %}badge-figma{% endif %}">
-                {% if p.is_design %}
-                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="display:inline-block; vertical-align:middle; margin-right:4px;">
-                    <path d="M8 24c2.21 0 4-1.79 4-4v-4H8c-2.21 0-4 1.79-4 4s1.79 4 4 4zm0-20C5.79 4 4 5.79 4 8s1.79 4 4 4h4V4H8zm8 0h-4v8h4c2.21 0 4-1.79 4-4s-1.79-4-4-4zm0 8h-4v8h4c2.21 0 4-1.79 4-4s-1.79-4-4-4zM8 12c-2.21 0-4 1.79-4 4s1.79 4 4 4h4v-8H8z"/>
-                </svg>
-                {% endif %}
-                {{ p.category|upper }}
-            </span>
-            
-            <div class="card-status-indicators">
-                {% if p.demo_link and not p.is_design %}
-                <span class="status-indicator" title="Live Deployment Available">
-                    <span class="pulse-dot"></span> LIVE
-                </span>
-                {% elif p.is_design %}
-                <span class="status-indicator" title="Figma Interactive Prototype">
-                    <span class="figma-dot"></span> PROTOTYPE
-                </span>
-                {% else %}
-                <span class="status-indicator" title="Open Source Codebase">
-                    SOURCE
-                </span>
-                {% endif %}
+    <!-- Projects Editorial Grid -->
+    <div class="projects-editorial-grid" id="projectsGrid">
+        {% for p in projects %}
+        <article class="project-card {% if p.is_design %}is-featured-design{% endif %}" data-category="{{ p.category_slug }}">
+            <div>
+                <div class="project-card-top">
+                    <span class="project-num-cat">{{ "%02d"|format(loop.index) }} / {{ p.category }}</span>
+
+                    {% if p.is_design %}
+                    <span class="project-status">
+                        <span class="status-dot-design" aria-hidden="true"></span>
+                        <span>Figma Prototype</span>
+                    </span>
+                    {% elif p.demo_link %}
+                    <span class="project-status">
+                        <span class="status-dot-live" aria-hidden="true"></span>
+                        <span>Live</span>
+                    </span>
+                    {% else %}
+                    <span class="project-status">Open Source</span>
+                    {% endif %}
+                </div>
+
+                <h2 class="project-name" style="margin-top: 14px;">{{ p.title }}</h2>
+                <p class="project-summary">{{ p.desc }}</p>
             </div>
-        </div>
 
-        <!-- Project Header -->
-        <div class="card-title-area">
-            <h3 class="project-title">{{ p.title }}</h3>
-        </div>
+            <div>
+                <div class="project-tags" style="margin-bottom: 18px;">
+                    {% for tag in p.tags %}
+                    <span class="tag-chip">{{ tag }}</span>
+                    {% endfor %}
+                </div>
 
-        <!-- Description -->
-        <p class="project-summary">{{ p.desc }}</p>
+                <div class="project-actions">
+                    {% if p.figma_link %}
+                    <a href="{{ p.figma_link }}" target="_blank" rel="noopener noreferrer" class="action-btn primary-action">
+                        <span>View in Figma</span>
+                        <span aria-hidden="true">&nearr;</span>
+                    </a>
+                    {% endif %}
 
-        <!-- Feature Highlights -->
-        {% if p.highlights %}
-        <ul class="highlights-list">
-            {% for hl in p.highlights[:2] %}
-            <li class="highlight-item">{{ hl }}</li>
-            {% endfor %}
-        </ul>
-        {% endif %}
+                    {% if p.demo_link and not p.is_design %}
+                    <a href="{{ p.demo_link }}" target="_blank" rel="noopener noreferrer" class="action-btn primary-action">
+                        <span>Live Demo</span>
+                        <span aria-hidden="true">&nearr;</span>
+                    </a>
+                    {% endif %}
 
-        <!-- Tech Stack Tags -->
-        <div class="tags-wrap">
-            {% for tag in p.tags %}
-            <span class="tech-tag-pill">[ {{ tag|upper }} ]</span>
-            {% endfor %}
-        </div>
+                    {% if p.github_link %}
+                    <a href="{{ p.github_link }}" target="_blank" rel="noopener noreferrer" class="action-btn">
+                        <span>GitHub</span>
+                        <span aria-hidden="true">&nearr;</span>
+                    </a>
+                    {% endif %}
 
-        <!-- Action Links -->
-        <div class="card-actions-row">
-            {% if p.figma_link %}
-            <a href="{{ p.figma_link }}" target="_blank" rel="noopener noreferrer" class="action-hud-link" title="Open Figma Prototype">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
-                    <path d="M8 24c2.21 0 4-1.79 4-4v-4H8c-2.21 0-4 1.79-4 4s1.79 4 4 4zm0-20C5.79 4 4 5.79 4 8s1.79 4 4 4h4V4H8zm8 0h-4v8h4c2.21 0 4-1.79 4-4s-1.79-4-4-4zm0 8h-4v8h4c2.21 0 4-1.79 4-4s-1.79-4-4-4zM8 12c-2.21 0-4 1.79-4 4s1.79 4 4 4h4v-8H8z"/>
-                </svg>
-                <span>[ FIGMA_PROTOTYPE ] ↗</span>
-            </a>
-            {% endif %}
-
-            {% if p.demo_link and not p.is_design %}
-            <a href="{{ p.demo_link }}" target="_blank" rel="noopener noreferrer" class="action-hud-link">
-                <span>[ LIVE_DEMO ] ↗</span>
-            </a>
-            {% endif %}
-
-            {% if p.github_link %}
-            <a href="{{ p.github_link }}" target="_blank" rel="noopener noreferrer" class="action-hud-outline">
-                <span>[ GITHUB_SOURCE ] ↗</span>
-            </a>
-            {% endif %}
-        </div>
-
+                    <button type="button" class="action-btn details-btn modal-trigger" data-project-id="{{ p.id }}">
+                        <span>Details</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </button>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
     </div>
-    {% endfor %}
+
 </div>
 
-<!-- Dynamic Filter Script -->
+<!-- Project Detail Modal -->
+<div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+        <div class="modal-head">
+            <div>
+                <span class="eyebrow" id="modalCategory" style="margin-bottom: 4px;">Category</span>
+                <h2 class="modal-heading" id="modalTitle">Project Title</h2>
+            </div>
+            <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div>
+            <div class="modal-label">Overview &amp; Architecture</div>
+            <p class="prose-text" id="modalLongDesc"></p>
+        </div>
+
+        <div>
+            <div class="modal-label">Key Highlights</div>
+            <ul class="modal-list" id="modalHighlights"></ul>
+        </div>
+
+        <div>
+            <div class="modal-label">Stack &amp; Tools</div>
+            <div class="project-tags" id="modalTags"></div>
+        </div>
+
+        <div class="modal-actions" id="modalFooter"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const projectCards = document.querySelectorAll('.project-glass-card');
+    const projectsData = {{ projects|tojson|safe }};
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const projectCards = document.querySelectorAll('.project-card');
 
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
+    filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            filterTabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
 
-                const filter = btn.getAttribute('data-filter');
-
-                projectCards.forEach(card => {
-                    const category = card.getAttribute('data-category');
-                    if (filter === 'all' || category === filter) {
-                        card.style.display = 'flex';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
+            const filter = tab.getAttribute('data-filter');
+            projectCards.forEach(card => {
+                const cat = card.getAttribute('data-category');
+                card.style.display = (filter === 'all' || cat === filter) ? 'flex' : 'none';
             });
         });
     });
-</script>
 
+    const modalOverlay = document.getElementById('projectModal');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalLongDesc = document.getElementById('modalLongDesc');
+    const modalHighlights = document.getElementById('modalHighlights');
+    const modalTags = document.getElementById('modalTags');
+    const modalFooter = document.getElementById('modalFooter');
+
+    function openModal(projectId) {
+        const project = projectsData.find(p => p.id === projectId);
+        if (!project) return;
+
+        modalCategory.textContent = project.category;
+        modalTitle.textContent = project.title;
+        modalLongDesc.textContent = project.long_desc || project.desc;
+
+        modalHighlights.innerHTML = '';
+        (project.highlights || []).forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = item;
+            modalHighlights.appendChild(li);
+        });
+
+        modalTags.innerHTML = '';
+        project.tags.forEach(tag => {
+            const span = document.createElement('span');
+            span.className = 'tag-chip';
+            span.textContent = tag;
+            modalTags.appendChild(span);
+        });
+
+        modalFooter.innerHTML = '';
+        if (project.figma_link) {
+            const a = document.createElement('a');
+            a.href = project.figma_link;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = 'action-btn primary-action';
+            a.innerHTML = '<span>Open in Figma</span><span aria-hidden="true">&nearr;</span>';
+            modalFooter.appendChild(a);
+        }
+        if (project.demo_link && !project.is_design) {
+            const a = document.createElement('a');
+            a.href = project.demo_link;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = 'action-btn primary-action';
+            a.innerHTML = '<span>Live Deployment</span><span aria-hidden="true">&nearr;</span>';
+            modalFooter.appendChild(a);
+        }
+        if (project.github_link) {
+            const a = document.createElement('a');
+            a.href = project.github_link;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = 'action-btn';
+            a.innerHTML = '<span>View Source Code</span><span aria-hidden="true">&nearr;</span>';
+            modalFooter.appendChild(a);
+        }
+
+        modalOverlay.classList.add('is-open');
+        modalOverlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        modalOverlay.classList.remove('is-open');
+        modalOverlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.modal-trigger').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.getAttribute('data-project-id')));
+    });
+
+    if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+    if (modalOverlay) {
+        modalOverlay.addEventListener('click', e => {
+            if (e.target === modalOverlay) closeModal();
+        });
+    }
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && modalOverlay.classList.contains('is-open')) closeModal();
+    });
+</script>
 {% endblock %}

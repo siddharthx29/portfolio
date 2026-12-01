@@ -1,153 +1,155 @@
 {% extends "base.html" %}
 
-{% block title %}SYS.MV // About Me & Contact Console{% endblock %}
+{% block title %}About &amp; Contact — Siddharth MV{% endblock %}
 
 {% block content %}
+<div class="container page-shell">
 
-<div class="page-header-container">
-    <div class="section-badge">// PROFILE & TELEMETRY CONSOLE</div>
-    <h1 class="page-main-title">ABOUT & <span class="accent-yellow-text">CONTACT</span></h1>
-    <p class="page-subtitle">
-        Curious Learner &bull; MCA Scholar &bull; Full Stack Developer &bull; UI/UX Designer
-    </p>
-</div>
+    <!-- Atmospheric Video Banner (keeping hero.mp4) -->
+    <section class="about-hero-banner">
+        <div class="hero-video-bg" aria-hidden="true">
+            <video autoplay muted loop playsinline>
+                <source src="{{ url_for('static', filename='videos/hero.mp4') }}" type="video/mp4">
+            </video>
+            <div class="hero-video-scrim"></div>
+        </div>
 
-<div class="about-grid-layout">
-    
-    <!-- Left Column: Biography & Innovation Concepts -->
-    <div class="about-left-col">
-        
-        <!-- Hero Bio Card -->
-        <div class="profile-bio-card">
-            <div class="bio-header">
-                <div class="avatar-glass-badge">
-                    <span class="avatar-initials">SM</span>
-                </div>
+        <div class="about-banner-content">
+            <div class="about-identity">
+                <img src="{{ url_for('static', filename='images/siddharth.jpg') }}?v=2" alt="Siddharth MV" class="about-portrait">
                 <div>
-                    <h2 class="bio-name">SIDDHARTH MV</h2>
-                    <p class="bio-role">// Full Stack Developer & UI/UX Designer</p>
-                    <p class="bio-location">
-                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                            <circle cx="12" cy="10" r="3"></circle>
-                        </svg>
-                        Rajagiri College, Kerala
+                    <span class="eyebrow">Background &amp; Contact</span>
+                    <h1 class="page-title" style="margin-bottom: 8px;">Siddharth <span class="italic-serif">MV</span></h1>
+                    <p class="page-lead" style="max-width: 540px;">
+                        MCA Student at Rajagiri College &middot; Full Stack Developer &amp; UI/UX Designer.
                     </p>
                 </div>
             </div>
 
-            <div class="bio-body">
-                <p class="bio-paragraph">
-                    Hello! I am <strong>Siddharth MV</strong>, currently pursuing my <strong>Master of Computer Applications (MCA)</strong> at <strong>Rajagiri College</strong>, Kerala. I have a deep passion for full-stack software development, architectural design, and crafting intuitive user experiences that bridge complex technological systems with real-world human needs.
-                </p>
-                <p class="bio-paragraph">
-                    My development methodology pairs backend engineering rigor (Python, Django, PostgreSQL, REST APIs) with refined UI/UX design execution (Figma, user journeys, design systems). Whether architecting open-source systems or refining micro-interactions, I focus on precision, security, and performance.
-                </p>
-            </div>
-
-            <div class="bio-quick-links">
-                <a href="https://github.com/siddharthx29" target="_blank" rel="noopener noreferrer" class="social-pill">
-                    <span>[ GITHUB: @siddharthx29 ] ↗</span>
+            <div class="hero-cta-row">
+                <a href="https://github.com/siddharthx29" target="_blank" rel="noopener noreferrer" class="btn-outline">
+                    <span>GitHub</span>
+                    <span aria-hidden="true">&nearr;</span>
                 </a>
-                <a href="https://www.figma.com/file/FVWgtwVkiyFNgGoT14e8Wj/Siddharth-Assignment" target="_blank" rel="noopener noreferrer" class="social-pill">
-                    <span>[ FIGMA: PROTOTYPES ] ↗</span>
+                <a href="https://www.figma.com/file/FVWgtwVkiyFNgGoT14e8Wj/Siddharth-Assignment" target="_blank" rel="noopener noreferrer" class="btn-outline">
+                    <span>Figma</span>
+                    <span aria-hidden="true">&nearr;</span>
                 </a>
             </div>
         </div>
+    </section>
 
-        <!-- Featured Concept Card: MetaMetro -->
-        <div class="concept-panel">
-            <div class="panel-tag-header">
-                <span class="concept-badge">// INNOVATION CONCEPT</span>
+    <div class="about-split">
+        <!-- Left Column: Narrative & Concepts -->
+        <div class="about-stack">
+            <div class="editorial-block">
+                <h2 class="block-heading">About</h2>
+                <p class="prose-text">
+                    I am <strong>Siddharth MV</strong>, currently pursuing my <strong>Master of Computer Applications (MCA)</strong> at <strong>Rajagiri College</strong>. I work across full-stack engineering and interface design, building software that pairs clean backend architecture with calm, human-centered usability.
+                </p>
+                <p class="prose-text">
+                    My workflow connects backend rigor (Python, Django, PostgreSQL, REST APIs) with thoughtful UI/UX execution (Figma, design systems, interactive prototyping) — focusing on precision, security, and maintainability.
+                </p>
             </div>
-            <h3 class="concept-title">METAMETRO // REAL-TIME TRANSIT INTELLIGENCE</h3>
-            <p class="concept-desc">
-                An innovative transit navigation concept designed for urban commuters, featuring live coach crowd density indicators, dynamic route disruption recalculation, accessibility assistance, and seamless digital fare integration.
-            </p>
-            <div class="tags-wrap">
-                <span class="tech-tag-pill">[ SMART CITY ]</span>
-                <span class="tech-tag-pill">[ REAL-TIME IOT ]</span>
-                <span class="tech-tag-pill">[ ACCESSIBLE UX ]</span>
-            </div>
-        </div>
 
-    </div>
-
-    <!-- Right Column: Interactive Contact Command Console -->
-    <div class="about-right-col">
-        
-        <!-- Contact Console Panel -->
-        <div class="contact-form-panel">
-            <div class="terminal-header">
-                <div class="terminal-dots">
-                    <span class="terminal-dot dot-red"></span>
-                    <span class="terminal-dot dot-yellow"></span>
-                    <span class="terminal-dot dot-green"></span>
+            <div class="concept-callout">
+                <span class="eyebrow" style="margin-bottom: 6px;">Innovation Concept</span>
+                <h3 class="block-heading">MetaMetro &ndash; Intelligent Transit System</h3>
+                <p class="prose-text">
+                    <strong>MetaMetro</strong> is an urban transit intelligence concept designed to provide real-time train positioning, commuter crowd density forecasting, and an automated Lost &amp; Found claims registry.
+                </p>
+                <div class="project-tags" style="margin-top: 16px;">
+                    <span class="tag-chip">Live Tracking</span>
+                    <span class="tag-chip">Density Prediction</span>
+                    <span class="tag-chip">Incident Handling</span>
                 </div>
-                <span class="terminal-title">ENDPOINT::POST /api/v1/contact</span>
             </div>
 
-            <div class="contact-form-body">
-                <form id="contactForm" onsubmit="event.preventDefault(); handleContactSubmit();">
-                    
-                    <div class="contact-form-group">
-                        <label class="contact-label" for="contactName">// SENDER_NAME *</label>
-                        <input type="text" id="contactName" class="contact-input" placeholder="e.g. Alex Morgan" required>
-                    </div>
-
-                    <div class="contact-form-group">
-                        <label class="contact-label" for="contactEmail">// SENDER_EMAIL *</label>
-                        <input type="email" id="contactEmail" class="contact-input" placeholder="e.g. alex@organization.com" required>
-                    </div>
-
-                    <div class="contact-form-group">
-                        <label class="contact-label" for="contactSubject">// TRANSMISSION_SUBJECT</label>
-                        <input type="text" id="contactSubject" class="contact-input" placeholder="e.g. Full-Stack / UI/UX Project Collaboration">
-                    </div>
-
-                    <div class="contact-form-group">
-                        <label class="contact-label" for="contactMessage">// TRANSMISSION_PAYLOAD (MESSAGE) *</label>
-                        <textarea id="contactMessage" class="contact-textarea" rows="4" placeholder="Type your message, query, or project brief here..." required></textarea>
-                    </div>
-
-                    <div id="contactSuccessMsg" class="form-status-alert alert-success">
-                        &check; TRANSMISSION TRANSMITTED SUCCESSFULLY // ACK RECEIVED.
-                    </div>
-
-                    <button type="submit" class="btn btn-primary" style="width: 100%;">
-                        <span>[ TRANSMIT_MESSAGE: SEND ] &rarr;</span>
-                    </button>
-
-                </form>
+            <div class="editorial-block">
+                <h2 class="block-heading">Approach &amp; Vision</h2>
+                <p class="prose-text">
+                    Impactful engineering comes from treating every problem as an iterative feedback loop — prioritizing discipline, clean code, and steady refinement.
+                </p>
+                <p class="prose-text">
+                    My goal is to collaborate with product-minded teams to architect resilient web platforms and refined digital interfaces.
+                </p>
             </div>
-        </div>
 
-        <!-- Direct Connect Quick Info -->
-        <div class="hud-card">
-            <h4 style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-yellow); margin-bottom: 12px;">// DIRECT_CHANNELS</h4>
-            <div style="font-family: var(--font-mono); font-size: 0.84rem; color: var(--text-secondary); line-height: 1.8;">
-                <div>EMAIL: <a href="mailto:nsb566@gmail.com" style="color: var(--text-white); text-decoration: none;">nsb566@gmail.com</a></div>
-                <div>LOCATION: Kerala, India (UTC+05:30)</div>
-                <div>RESPONSE_TIME: &lt; 24 Hours</div>
+            <div class="editorial-block">
+                <h2 class="block-heading">Academic Timeline</h2>
+                <div class="timeline-list" style="margin-top: 18px;">
+                    <div class="timeline-entry current">
+                        <span class="timeline-period">In Progress</span>
+                        <div class="timeline-title">MCA (Master of Computer Applications)</div>
+                        <div class="timeline-place">Rajagiri College of Social Sciences</div>
+                        <p class="timeline-note">Advanced coursework in software architecture, distributed systems, web technologies, and database design.</p>
+                    </div>
+
+                    <div class="timeline-entry">
+                        <span class="timeline-period">Graduated</span>
+                        <div class="timeline-title">BCA (Bachelor of Computer Applications)</div>
+                        <div class="timeline-place">Undergraduate Degree in Computer Applications</div>
+                        <p class="timeline-note">Foundation in data structures, OOP, relational databases, and web fundamentals.</p>
+                    </div>
+
+                    <div class="timeline-entry">
+                        <span class="timeline-period">Senior Secondary</span>
+                        <div class="timeline-title">Class XII (CBSE Board)</div>
+                        <div class="timeline-place">Kendriya Vidyalaya No. 2, Vasco, Goa</div>
+                        <p class="timeline-note">Grade: First Division</p>
+                    </div>
+
+                    <div class="timeline-entry">
+                        <span class="timeline-period">Secondary</span>
+                        <div class="timeline-title">Class X (CBSE Board)</div>
+                        <div class="timeline-place">Kendriya Vidyalaya No. 1, Vasco, Goa</div>
+                        <p class="timeline-note">Grade: First Division</p>
+                    </div>
+                </div>
             </div>
         </div>
 
+        <!-- Right Column: Contact Form -->
+        <aside class="contact-box" id="contactSection">
+            <span class="eyebrow" style="margin-bottom: 6px;">Contact</span>
+            <h2 class="block-heading" style="margin-bottom: 6px;">Get in touch</h2>
+            <p class="prose-text">
+                Have a project in mind, an opportunity to discuss, or want to collaborate? Send a note below.
+            </p>
+
+            <form class="contact-form" action="mailto:nsb566@gmail.com" method="post" enctype="text/plain">
+                <div class="field-group">
+                    <label for="contactName" class="field-label">Full Name</label>
+                    <input type="text" id="contactName" name="name" class="field-input" placeholder="Alex Morgan" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="contactEmail" class="field-label">Email Address</label>
+                    <input type="email" id="contactEmail" name="email" class="field-input" placeholder="alex@example.com" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="contactSubject" class="field-label">Subject</label>
+                    <input type="text" id="contactSubject" name="subject" class="field-input" placeholder="Project Inquiry / Role Opportunity" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="contactMessage" class="field-label">Message</label>
+                    <textarea id="contactMessage" name="message" rows="5" class="field-textarea" placeholder="Tell me about your project, timeline, or question..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-solid" style="justify-content: center;">
+                    <span>Send Message</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </button>
+            </form>
+
+            <div class="direct-email-strip">
+                <span>Direct email</span>
+                <a href="mailto:nsb566@gmail.com" class="text-link">nsb566@gmail.com</a>
+            </div>
+        </aside>
     </div>
 
 </div>
-
-<!-- Contact Console Script -->
-<script>
-    function handleContactSubmit() {
-        const successMsg = document.getElementById('contactSuccessMsg');
-        if (successMsg) {
-            successMsg.style.display = 'block';
-            document.getElementById('contactForm').reset();
-            setTimeout(() => {
-                successMsg.style.display = 'none';
-            }, 6000);
-        }
-    }
-</script>
-
 {% endblock %}
