@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}About &amp; Contact — Siddharth M.V.{% endblock %}
+
+{% block content %}
+<div class="ms-container" style="padding-bottom: 80px;">
+
+    <header class="ms-page-header">
+        <div>
+            <span class="ms-section-kicker">BACKGROUND &amp; CONTACT</span>
+            <h1 class="ms-section-title">Siddharth <span class="ms-italic">M.V.</span></h1>
+            <p class="ms-section-sub" style="margin-top: 10px;">
+                MCA Student at Rajagiri College &middot; Full-Stack, Flutter &amp; Application Developer.
+            </p>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="https://github.com/siddharthx29" target="_blank" rel="noopener noreferrer" class="ms-btn-secondary">
+                <span>GitHub</span>
+                <span aria-hidden="true">&nearr;</span>
+            </a>
+            <a href="https://www.figma.com/file/FVWgtwVkiyFNgGoT14e8Wj/Siddharth-Assignment" target="_blank" rel="noopener noreferrer" class="ms-btn-secondary">
+                <span>Figma</span>
+                <span aria-hidden="true">&nearr;</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="ms-contact-split">
+        <!-- Left Column: Narrative, Photo & Academic Timeline -->
+        <div style="display: flex; flex-direction: column; gap: 28px;">
+            <div class="ms-stage-photo-card" style="aspect-ratio: 16/10;">
+                <img src="{{ url_for('static', filename='images/siddharth-fortkochi.jpg') }}" alt="Siddharth M.V. in Fort Kochi">
+                <div class="ms-stage-photo-overlay">
+                    <span class="ms-frosted-pill">Kochi, Kerala</span>
+                    <div class="ms-photo-caption">
+                        <div>
+                            <div class="ms-photo-name">Siddharth M.V.</div>
+                            <div class="ms-photo-meta">Full-Stack &middot; Flutter &middot; AI Integration</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ms-stack-card">
+                <h2 class="ms-stack-title">About</h2>
+                <p class="ms-prose">
+                    I am <strong>Siddharth M.V.</strong>, currently pursuing my <strong>Master of Computer Applications (MCA)</strong> at <strong>Rajagiri College of Social Sciences</strong>. I work across full-stack engineering, mobile development, and interface design, building software that pairs clean backend architecture with calm, human-centered usability.
+                </p>
+                <p class="ms-prose">
+                    My workflow connects backend rigor (Python, Django, Flask, PostgreSQL, REST APIs) with cross-platform Flutter apps and thoughtful UI/UX execution (Figma, design systems, interactive prototyping).
+                </p>
+            </div>
+
+            <div class="ms-stack-card">
+                <span class="ms-section-kicker" style="margin-bottom: 0;">INNOVATION CONCEPT</span>
+                <h3 class="ms-stack-title">MetaMetro &ndash; Intelligent Transit System</h3>
+                <p class="ms-prose" style="font-size: 14.5px;">
+                    <strong>MetaMetro</strong> is an urban transit intelligence concept designed to provide real-time train positioning, commuter crowd density forecasting, and an automated Lost &amp; Found claims registry.
+                </p>
+                <div class="ms-stack-pills">
+                    <span class="ms-chip">Live Tracking</span>
+                    <span class="ms-chip">Density Prediction</span>
+                    <span class="ms-chip">Incident Handling</span>
+                </div>
+            </div>
+
+            <div class="ms-stack-card">
+                <h2 class="ms-stack-title">Academic &amp; Career Timeline</h2>
+                <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 6px;">
+                    <div>
+                        <span class="ms-timeline-period">In Progress</span>
+                        <div class="ms-timeline-title">MCA (Master of Computer Applications)</div>
+                        <div class="ms-timeline-place">Rajagiri College of Social Sciences</div>
+                        <p class="ms-timeline-note">Advanced coursework in software architecture, distributed systems, web technologies, and database design.</p>
+                    </div>
+                    <div>
+                        <span class="ms-timeline-period">September 2022</span>
+                        <div class="ms-timeline-title">Web Development Internship</div>
+                        <div class="ms-timeline-place">Teachnook / Immensphere</div>
+                        <p class="ms-timeline-note">Built interactive frontends, backend APIs, and responsive web applications.</p>
+                    </div>
+                    <div>
+                        <span class="ms-timeline-period">Graduated</span>
+                        <div class="ms-timeline-title">BCA (Bachelor of Computer Applications)</div>
+                        <div class="ms-timeline-place">Undergraduate Degree in Computer Applications</div>
+                        <p class="ms-timeline-note">Foundation in data structures, OOP, relational databases, and web fundamentals.</p>
+                    </div>
+                    <div>
+                        <span class="ms-timeline-period">Senior Secondary &amp; Secondary</span>
+                        <div class="ms-timeline-title">Class XII &amp; Class X (CBSE Board)</div>
+                        <div class="ms-timeline-place">Kendriya Vidyalaya No. 2 &amp; No. 1, Vasco, Goa</div>
+                        <p class="ms-timeline-note">Grade: First Division</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Contact Form -->
+        <aside class="ms-form-card" id="contactSection">
+            <div>
+                <span class="ms-section-kicker" style="margin-bottom: 4px;">CONTACT</span>
+                <h2 class="ms-stack-title" style="font-size: 24px;">Have an idea? Let's build something.</h2>
+                <p class="ms-timeline-note" style="margin-top: 6px;">
+                    Have a project in mind, an opportunity to discuss, or want to collaborate? Send a note below.
+                </p>
+            </div>
+
+            <form action="mailto:nsb566@gmail.com" method="post" enctype="text/plain" style="display: flex; flex-direction: column; gap: 14px;">
+                <div class="ms-field">
+                    <label for="contactName" class="ms-label">Full Name</label>
+                    <input type="text" id="contactName" name="name" class="ms-input" placeholder="Alex Morgan" required>
+                </div>
+
+                <div class="ms-field">
+                    <label for="contactEmail" class="ms-label">Email Address</label>
+                    <input type="email" id="contactEmail" name="email" class="ms-input" placeholder="alex@example.com" required>
+                </div>
+
+                <div class="ms-field">
+                    <label for="contactSubject" class="ms-label">Subject</label>
+                    <input type="text" id="contactSubject" name="subject" class="ms-input" placeholder="Project Inquiry / Role Opportunity" required>
+                </div>
+
+                <div class="ms-field">
+                    <label for="contactMessage" class="ms-label">Message</label>
+                    <textarea id="contactMessage" name="message" rows="5" class="ms-textarea" placeholder="Tell me about your project, timeline, or question..." required></textarea>
+                </div>
+
+                <button type="submit" class="ms-btn-primary magnetic-btn" style="justify-content: center; width: 100%;">
+                    <span>Send Message</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </button>
+            </form>
+
+            <div style="padding-top: 14px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 13.5px;">
+                <span style="color: var(--fg-muted);">Direct email</span>
+                <a href="mailto:nsb566@gmail.com" style="color: var(--peach); font-weight: 600;">nsb566@gmail.com</a>
+            </div>
+        </aside>
+    </div>
+
+</div>
+{% endblock %}

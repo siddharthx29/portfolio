@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Siddharth M.V. — Software Developer, Full-Stack Developer & Application Developer. Building intelligent applications, scalable digital products and meaningful technology experiences.">
+    <title>{% block title %}Siddharth MV — Software &amp; Full-Stack Developer{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231a40ff'/%3E%3Cstop offset='55%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%23ff8a6b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23fff' font-family='monospace' font-size='16' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+
+    <!-- Google Fonts: Geist (MotionSites.ai UI & Display), Instrument Serif (Editorial Italic), JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- MotionSites.ai-Inspired Design System -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}?v=11">
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+    <div class="studio-grain" aria-hidden="true"></div>
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+    <!-- MotionSites.ai-Style 3-Zone Static Top Navigation -->
+    <header class="ms-topbar" id="siteHeader">
+        <nav class="ms-topbar-inner" aria-label="Primary navigation">
+            <div class="ms-nav-left">
+                <a href="{{ url_for('index') }}" class="ms-brand" aria-label="Siddharth MV Home">
+                    <span class="ms-brand-mark" aria-hidden="true">S</span>
+                    <span>siddharthmv</span>
+                </a>
+
+                <div class="ms-mode-switch" role="group" aria-label="View mode">
+                    <a href="{{ url_for('index') }}" class="ms-mode-pill {% if active_page == 'home' %}active{% endif %}">Portfolio</a>
+                    <a href="{{ url_for('projects') }}" class="ms-mode-pill {% if active_page == 'projects' %}active{% endif %}">Projects</a>
+                </div>
+            </div>
+
+            <div class="ms-nav-center" id="navMenu">
+                <a href="{{ url_for('index') }}" class="ms-nav-link {% if active_page == 'home' %}active{% endif %}">Home</a>
+                <a href="{{ url_for('projects') }}" class="ms-nav-link {% if active_page == 'projects' %}active{% endif %}">
+                    <span>Projects</span>
+                    <span class="ms-micro-badge">TOP</span>
+                </a>
+                <a href="{{ url_for('skills') }}" class="ms-nav-link {% if active_page == 'skills' %}active{% endif %}">Stack</a>
+                <a href="{{ url_for('certifications') }}" class="ms-nav-link {% if active_page == 'certifications' %}active{% endif %}">Credentials</a>
+                <a href="{{ url_for('contact') }}" class="ms-nav-link {% if active_page == 'contact' %}active{% endif %}">
+                    <span>About</span>
+                    <span class="ms-micro-badge is-new">MCA</span>
+                </a>
+                <a href="https://github.com/siddharthx29" target="_blank" rel="noopener noreferrer" class="ms-nav-link">
+                    <span>GitHub</span>
+                    <span aria-hidden="true">&nearr;</span>
+                </a>
+            </div>
+
+            <div class="ms-nav-right">
+                <a href="{{ url_for('contact') }}#contactSection" class="ms-nav-cta magnetic-btn">
+                    <span>Let's Connect</span>
+                </a>
+                <button class="ms-mobile-toggle" id="mobileNavToggle" aria-label="Toggle navigation" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="mainContent">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- MotionSites.ai-Style Compact Footer -->
+    <footer class="ms-footer">
+        <div>
+            &copy; 2026 Siddharth M.V. &middot; siddharthmv.me &middot; nsb566@gmail.com
+        </div>
+        <div class="ms-footer-links">
+            <a href="{{ url_for('projects') }}">Projects</a>
+            <a href="{{ url_for('skills') }}">Tech Stack</a>
+            <a href="{{ url_for('certifications') }}">Certifications</a>
+            <a href="{{ url_for('contact') }}">About &amp; Contact</a>
+            <a href="https://github.com/siddharthx29" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            <a href="https://www.figma.com/file/FVWgtwVkiyFNgGoT14e8Wj/Siddharth-Assignment" target="_blank" rel="noopener noreferrer">Figma &nearr;</a>
+        </div>
+    </footer>
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+    <script>
+        const mobileNavToggle = document.getElementById('mobileNavToggle');
+        const navMenu = document.getElementById('navMenu');
+        if (mobileNavToggle && navMenu) {
+            mobileNavToggle.addEventListener('click', () => {
+                const expanded = mobileNavToggle.getAttribute('aria-expanded') === 'true';
+                mobileNavToggle.setAttribute('aria-expanded', !expanded);
+                navMenu.classList.toggle('is-open');
+            });
+            navMenu.querySelectorAll('.ms-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileNavToggle.setAttribute('aria-expanded', 'false');
+                    navMenu.classList.remove('is-open');
+                });
+            });
+        }
+    </script>
+    <script src="{{ url_for('static', filename='js/scroll-fx.js') }}?v=10" defer></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+
+</html>

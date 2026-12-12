@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Certifications — Siddharth M.V.{% endblock %}
+
+{% block content %}
+<div class="ms-container" style="padding-bottom: 80px;">
+
+    <header class="ms-page-header">
+        <div>
+            <span class="ms-section-kicker">CREDENTIALS</span>
+            <h1 class="ms-section-title">Verified <span class="ms-italic">certifications</span></h1>
+            <p class="ms-section-sub" style="margin-top: 10px;">
+                Accredited coursework and internships across DevOps, UI/UX design, data analytics, and full-stack web engineering.
+            </p>
+        </div>
+
+        <a href="{{ drive_link }}" target="_blank" rel="noopener noreferrer" class="ms-btn-secondary">
+            <span>Google Drive Archive</span>
+            <span aria-hidden="true">&nearr;</span>
+        </a>
+    </header>
+
+    <div class="ms-certs-grid">
+        {% for c in certifications %}
+        <article class="ms-cert-card">
+            <div>
+                <div class="ms-card-meta-row" style="margin-bottom: 12px;">
+                    <span class="ms-chip">{{ c.badge }}</span>
+                    <span class="ms-timeline-period">{{ c.date }}</span>
+                </div>
+
+                <h2 class="ms-stack-title" style="margin-bottom: 4px;">{{ c.title }}</h2>
+                <div class="ms-timeline-place" style="margin-bottom: 10px;">{{ c.issuer }}</div>
+                <p class="ms-timeline-note">{{ c.desc }}</p>
+            </div>
+
+            <div class="ms-card-meta-row" style="padding-top: 12px; border-top: 1px solid var(--border);">
+                <span style="font-size: 12px; color: var(--emerald);">&bull; Verified</span>
+                <a href="{{ c.drive_link }}" target="_blank" rel="noopener noreferrer" class="ms-action-link">
+                    <span>View Certificate</span>
+                    <span aria-hidden="true">&nearr;</span>
+                </a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

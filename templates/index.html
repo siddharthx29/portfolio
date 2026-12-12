@@ -1,0 +1,511 @@
+{% extends "base.html" %}
+
+{% block title %}Siddharth M.V. — Software, Full-Stack &amp; Application Developer{% endblock %}
+
+{% block content %}
+
+<!-- 1. HERO SECTION — MotionSites.ai Inspired Centered Editorial + Cinematic Stage -->
+<section class="ms-hero">
+    <div class="ms-hero-ambient" aria-hidden="true">
+        <video autoplay muted loop playsinline>
+            <source src="{{ url_for('static', filename='videos/hero.mp4') }}" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="ms-hero-inner">
+        <div class="ms-eyebrow-pill" data-hero-anim>
+            <span class="ms-eyebrow-dot" aria-hidden="true"></span>
+            <span class="ms-eyebrow-text">OPEN TO SOFTWARE &amp; FULL-STACK ROLES</span>
+        </div>
+
+        <h1 class="ms-hero-title" data-hero-split>
+            BUILDING DIGITAL <span class="ms-italic">experiences</span> THAT <span class="ms-glow-word">MATTER.</span>
+        </h1>
+
+        <p class="ms-hero-subtitle" data-hero-anim>
+            I'm Siddharth, a developer passionate about building intelligent applications, scalable digital products and meaningful technology experiences.
+        </p>
+
+        <div class="ms-hero-actions" data-hero-anim>
+            <a href="#selected-work" class="ms-btn-primary magnetic-btn">
+                <span>View My Work</span>
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#contact-cta" class="ms-btn-secondary magnetic-btn">
+                <span>Let's Connect</span>
+            </a>
+        </div>
+
+        <!-- Cinematic Portrait & Studio Identity Stage -->
+        <div class="ms-hero-stage" data-hero-anim>
+            <div class="ms-stage-photo-card" data-parallax-card>
+                <img src="{{ url_for('static', filename='images/siddharth-fortkochi.jpg') }}" alt="Siddharth M.V. in Fort Kochi">
+                <div class="ms-stage-photo-overlay">
+                    <span class="ms-frosted-pill">
+                        <span class="ms-dot-live" aria-hidden="true"></span>
+                        <span>siddharthmv.me</span>
+                    </span>
+                    <div class="ms-photo-caption">
+                        <div>
+                            <div class="ms-photo-name">Siddharth M.V.</div>
+                            <div class="ms-photo-meta">Software Developer &middot; Full-Stack &middot; Application Developer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ms-stage-info-col">
+                <a href="#selected-work" class="ms-stage-tile">
+                    <div class="ms-tile-kicker">01 / PRODUCT ENGINEERING</div>
+                    <div>
+                        <div class="ms-tile-title">Full-Stack &amp; Mobile Systems</div>
+                        <div class="ms-tile-desc">Python, Django, Flask, Flutter &amp; PostgreSQL — engineered for real-world utility.</div>
+                    </div>
+                </a>
+
+                <a href="#tech-stack" class="ms-stage-tile">
+                    <div class="ms-tile-kicker">02 / INTELLIGENT INTERFACES</div>
+                    <div>
+                        <div class="ms-tile-title">AI Integration &amp; UI/UX Craft</div>
+                        <div class="ms-tile-desc">API-driven intelligence, data pipelines, and human-centered Figma systems.</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. SELECTED PROJECTS — MotionSites.ai Filter Control Bar & Gallery Grid -->
+<section class="ms-section" id="selected-work">
+    <div class="ms-container">
+        <div class="ms-section-head">
+            <div>
+                <span class="ms-section-kicker">01 / SELECTED WORK</span>
+                <h2 class="ms-section-title">Featured <span class="ms-italic">projects</span> &amp; builds</h2>
+            </div>
+            <p class="ms-section-sub">
+                Practical digital products, enterprise systems, real-time scrapers, and offline-first concepts.
+            </p>
+        </div>
+
+        <!-- MotionSites.ai Control Bar -->
+        <div class="ms-control-bar">
+            <div class="ms-pill-group" role="tablist" aria-label="Scope filter">
+                <button type="button" class="ms-filter-pill active" data-scope="featured">Featured</button>
+                <button type="button" class="ms-filter-pill" data-scope="all">All ({{ projects|length }})</button>
+            </div>
+
+            <div class="ms-pill-group" role="tablist" aria-label="Category filter">
+                {% for cat in categories %}
+                <button type="button" class="ms-filter-pill {% if cat.slug == 'all' %}active{% endif %}" data-category="{{ cat.slug }}">
+                    {{ cat.name }}
+                </button>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Project Cards Grid -->
+        <div class="ms-projects-grid" id="homeProjectsGrid">
+            {% for p in projects %}
+            {% set theme_class = 'theme-default' %}
+            {% if p.id == 'ridecompare' %}{% set theme_class = 'theme-ridecompare' %}
+            {% elif p.id == 'teamnext-erp' %}{% set theme_class = 'theme-teamnext' %}
+            {% elif p.id == 'vartasetu' %}{% set theme_class = 'theme-vartasetu' %}
+            {% elif p.id == 'kocourse' %}{% set theme_class = 'theme-kocourse' %}
+            {% endif %}
+
+            <article class="ms-project-card {% if not p.is_featured %}is-hidden{% endif %}"
+                     data-featured="{{ 'true' if p.is_featured else 'false' }}"
+                     data-cat="{{ p.category_slug }}">
+                <div class="ms-card-preview {{ theme_class }}">
+                    <div class="ms-preview-top">
+                        <span class="ms-preview-index">{{ "%02d"|format(loop.index) }} / {{ p.category|upper }}</span>
+                        {% if p.is_concept %}
+                        <span class="ms-preview-status">
+                            <span class="ms-dot-concept" aria-hidden="true"></span>
+                            <span>Concept</span>
+                        </span>
+                        {% elif p.is_design %}
+                        <span class="ms-preview-status">
+                            <span class="ms-dot-design" aria-hidden="true"></span>
+                            <span>Figma</span>
+                        </span>
+                        {% elif p.demo_link %}
+                        <span class="ms-preview-status">
+                            <span class="ms-dot-live" aria-hidden="true"></span>
+                            <span>Live</span>
+                        </span>
+                        {% else %}
+                        <span class="ms-preview-status">Open Source</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="ms-preview-visual">
+                        <div class="ms-preview-display">{{ p.title.split('–')[0].strip() }}</div>
+                        <div class="ms-preview-chips">
+                            {% for tag in p.tags[:3] %}
+                            <span class="ms-chip">{{ tag }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ms-card-body">
+                    <div class="ms-card-meta-row">
+                        <h3 class="ms-card-title">{{ p.title }}</h3>
+                        <span class="ms-card-cat">{{ p.category }}</span>
+                    </div>
+                    <p class="ms-card-desc">{{ p.desc }}</p>
+
+                    <div class="ms-card-actions">
+                        {% if p.demo_link and not p.is_design %}
+                        <a href="{{ p.demo_link }}" target="_blank" rel="noopener noreferrer" class="ms-action-link is-primary">
+                            <span>Live Site</span>
+                            <span aria-hidden="true">&nearr;</span>
+                        </a>
+                        {% elif p.figma_link %}
+                        <a href="{{ p.figma_link }}" target="_blank" rel="noopener noreferrer" class="ms-action-link is-primary">
+                            <span>Figma</span>
+                            <span aria-hidden="true">&nearr;</span>
+                        </a>
+                        {% endif %}
+
+                        {% if p.github_link %}
+                        <a href="{{ p.github_link }}" target="_blank" rel="noopener noreferrer" class="ms-action-link">
+                            <span>GitHub</span>
+                            <span aria-hidden="true">&nearr;</span>
+                        </a>
+                        {% endif %}
+
+                        <button type="button" class="ms-action-link modal-trigger" data-project-id="{{ p.id }}">
+                            <span>Details</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- 3. ABOUT ME — Editorial Split -->
+<section class="ms-section" id="about-me">
+    <div class="ms-container">
+        <div class="ms-about-grid">
+            <div class="ms-about-frame">
+                <img src="{{ url_for('static', filename='images/siddharth.jpg') }}?v=2" alt="Siddharth M.V. Portrait">
+                <div class="ms-about-badge">
+                    <div>
+                        <div style="font-size: 14px; font-weight: 700; color: #fff;">MCA Candidate</div>
+                        <div style="font-size: 12px; color: #ababab;">Rajagiri College of Social Sciences</div>
+                    </div>
+                    <span class="ms-chip">Kerala, India</span>
+                </div>
+            </div>
+
+            <div class="ms-about-copy">
+                <span class="ms-section-kicker">02 / ABOUT ME</span>
+                <h2 class="ms-section-title">Engineering practical <span class="ms-italic">software</span> with clarity.</h2>
+                <p class="ms-prose">
+                    I'm <strong>Siddharth M.V.</strong>, a Master of Computer Applications (MCA) student at <strong>Rajagiri College</strong> focused on turning complex technical problems into reliable, human-centered products.
+                </p>
+                <p class="ms-prose">
+                    Whether architecting statutory fare engines for <strong>RideCompare</strong>, modular ERP workflows for <strong>TeamNext</strong>, or exploring offline-first encrypted messaging in <strong>Vartasetu</strong>, I care deeply about clean architecture, security, and thoughtful design.
+                </p>
+
+                <div class="ms-focus-list">
+                    <div class="ms-focus-item"><span class="ms-focus-dot"></span>Full-Stack Development</div>
+                    <div class="ms-focus-item"><span class="ms-focus-dot"></span>Flutter &amp; Mobile Apps</div>
+                    <div class="ms-focus-item"><span class="ms-focus-dot"></span>Backend Engineering</div>
+                    <div class="ms-focus-item"><span class="ms-focus-dot"></span>AI-Powered Applications</div>
+                    <div class="ms-focus-item"><span class="ms-focus-dot"></span>Data-Driven Solutions</div>
+                    <div class="ms-focus-item"><span class="ms-focus-dot"></span>Practical Software Products</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. TECH STACK / EXPERTISE — Bento Surface Grid -->
+<section class="ms-section" id="tech-stack">
+    <div class="ms-container">
+        <div class="ms-section-head">
+            <div>
+                <span class="ms-section-kicker">03 / TECH STACK</span>
+                <h2 class="ms-section-title">Tools &amp; <span class="ms-italic">engineering</span> stack</h2>
+            </div>
+            <p class="ms-section-sub">
+                Technologies I use across backend systems, cross-platform mobile apps, databases, and AI-assisted workflows.
+            </p>
+        </div>
+
+        <div class="ms-stack-grid">
+            <div class="ms-stack-card is-wide">
+                <div class="ms-stack-head">
+                    <h3 class="ms-stack-title">Programming &amp; Web Core</h3>
+                    <span class="ms-chip">Languages</span>
+                </div>
+                <div class="ms-stack-pills">
+                    <span class="ms-tech-pill">Python</span>
+                    <span class="ms-tech-pill">Java</span>
+                    <span class="ms-tech-pill">Dart</span>
+                    <span class="ms-tech-pill">JavaScript</span>
+                    <span class="ms-tech-pill">TypeScript</span>
+                    <span class="ms-tech-pill">HTML5</span>
+                    <span class="ms-tech-pill">CSS3</span>
+                    <span class="ms-tech-pill">SQL / PL-SQL</span>
+                </div>
+            </div>
+
+            <div class="ms-stack-card">
+                <div class="ms-stack-head">
+                    <h3 class="ms-stack-title">Mobile &amp; UI</h3>
+                    <span class="ms-chip">Cross-Platform</span>
+                </div>
+                <div class="ms-stack-pills">
+                    <span class="ms-tech-pill">Flutter</span>
+                    <span class="ms-tech-pill">Figma</span>
+                    <span class="ms-tech-pill">Design Systems</span>
+                    <span class="ms-tech-pill">Responsive UI</span>
+                </div>
+            </div>
+
+            <div class="ms-stack-card">
+                <div class="ms-stack-head">
+                    <h3 class="ms-stack-title">Backend &amp; AI</h3>
+                    <span class="ms-chip">APIs &amp; Logic</span>
+                </div>
+                <div class="ms-stack-pills">
+                    <span class="ms-tech-pill">Django</span>
+                    <span class="ms-tech-pill">Flask</span>
+                    <span class="ms-tech-pill">Node.js</span>
+                    <span class="ms-tech-pill">REST APIs</span>
+                    <span class="ms-tech-pill">AI API Integration</span>
+                </div>
+            </div>
+
+            <div class="ms-stack-card">
+                <div class="ms-stack-head">
+                    <h3 class="ms-stack-title">Databases</h3>
+                    <span class="ms-chip">Storage</span>
+                </div>
+                <div class="ms-stack-pills">
+                    <span class="ms-tech-pill">PostgreSQL</span>
+                    <span class="ms-tech-pill">SQLite</span>
+                    <span class="ms-tech-pill">Oracle SQL</span>
+                    <span class="ms-tech-pill">Django ORM</span>
+                </div>
+            </div>
+
+            <div class="ms-stack-card">
+                <div class="ms-stack-head">
+                    <h3 class="ms-stack-title">Developer Tools</h3>
+                    <span class="ms-chip">Workflow</span>
+                </div>
+                <div class="ms-stack-pills">
+                    <span class="ms-tech-pill">Git &amp; GitHub</span>
+                    <span class="ms-tech-pill">VS Code</span>
+                    <span class="ms-tech-pill">Android Studio</span>
+                    <span class="ms-tech-pill">Docker</span>
+                    <span class="ms-tech-pill">Vercel / Netlify</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. EXPERIENCE & JOURNEY TIMELINE -->
+<section class="ms-section" id="journey">
+    <div class="ms-container">
+        <div class="ms-section-head">
+            <div>
+                <span class="ms-section-kicker">04 / EXPERIENCE &amp; JOURNEY</span>
+                <h2 class="ms-section-title">Education, internships &amp; <span class="ms-italic">milestones</span></h2>
+            </div>
+            <a href="{{ url_for('certifications') }}" class="ms-action-link">View All Credentials &rarr;</a>
+        </div>
+
+        <div class="ms-timeline">
+            <div class="ms-timeline-card">
+                <span class="ms-timeline-period">In Progress</span>
+                <h3 class="ms-timeline-title">Master of Computer Applications (MCA)</h3>
+                <div class="ms-timeline-place">Rajagiri College of Social Sciences</div>
+                <p class="ms-timeline-note">Advanced coursework in software architecture, distributed systems, web technologies, and database design.</p>
+            </div>
+
+            <div class="ms-timeline-card">
+                <span class="ms-timeline-period">September 2022</span>
+                <h3 class="ms-timeline-title">Web Development Internship</h3>
+                <div class="ms-timeline-place">Teachnook / Immensphere</div>
+                <p class="ms-timeline-note">Practical web development internship building interactive frontends, backend APIs, and responsive web applications.</p>
+            </div>
+
+            <div class="ms-timeline-card">
+                <span class="ms-timeline-period">Graduated</span>
+                <h3 class="ms-timeline-title">Bachelor of Computer Applications (BCA)</h3>
+                <div class="ms-timeline-place">Undergraduate Degree in Computer Applications</div>
+                <p class="ms-timeline-note">Foundation in data structures, object-oriented programming, relational databases, and web fundamentals.</p>
+            </div>
+
+            <div class="ms-timeline-card">
+                <span class="ms-timeline-period">2024 &ndash; 2025</span>
+                <h3 class="ms-timeline-title">Verified Technical Certifications</h3>
+                <div class="ms-timeline-place">Tutedude &middot; Cisco Networking Academy &middot; Coursera</div>
+                <p class="ms-timeline-note">DevOps (Docker, Jenkins, CI/CD), UI/UX Design Systems in Figma, and Data Analytics Essentials.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. CLOSING CONTACT CTA -->
+<section class="ms-section" id="contact-cta">
+    <div class="ms-container">
+        <div class="ms-contact-cta">
+            <span class="ms-section-kicker">05 / LET'S COLLABORATE</span>
+            <h2 class="ms-contact-headline">Have an idea? Let's build something.</h2>
+            <p class="ms-hero-subtitle" style="margin-bottom: 8px;">
+                Open to full-stack engineering, Flutter mobile development, and product-focused collaborations.
+            </p>
+
+            <div class="ms-contact-links">
+                <a href="mailto:nsb566@gmail.com" class="ms-btn-primary magnetic-btn">
+                    <span>nsb566@gmail.com</span>
+                    <span aria-hidden="true">&nearr;</span>
+                </a>
+                <a href="{{ url_for('contact') }}" class="ms-btn-secondary magnetic-btn">
+                    <span>Send a Message</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+                <a href="https://github.com/siddharthx29" target="_blank" rel="noopener noreferrer" class="ms-btn-secondary">
+                    <span>GitHub</span>
+                    <span aria-hidden="true">&nearr;</span>
+                </a>
+                <a href="https://www.figma.com/file/FVWgtwVkiyFNgGoT14e8Wj/Siddharth-Assignment" target="_blank" rel="noopener noreferrer" class="ms-btn-secondary">
+                    <span>Figma</span>
+                    <span aria-hidden="true">&nearr;</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Project Detail Modal -->
+<div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+        <div class="modal-head">
+            <div>
+                <span class="ms-section-kicker" id="modalCategory" style="margin-bottom: 4px;">Category</span>
+                <h2 class="ms-stack-title" id="modalTitle" style="font-size: 24px;">Project Title</h2>
+            </div>
+            <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div>
+            <div class="ms-label" style="margin-bottom: 6px;">Overview &amp; Architecture</div>
+            <p class="ms-prose" id="modalLongDesc" style="font-size: 14.5px;"></p>
+        </div>
+        <div>
+            <div class="ms-label" style="margin-bottom: 6px;">Key Highlights</div>
+            <ul class="modal-list" id="modalHighlights"></ul>
+        </div>
+        <div class="ms-card-actions" id="modalLinks"></div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function () {
+    const projectsData = {{ projects|tojson }};
+    const cards = Array.from(document.querySelectorAll('#homeProjectsGrid .ms-project-card'));
+    const scopeBtns = document.querySelectorAll('[data-scope]');
+    const catBtns = document.querySelectorAll('[data-category]');
+
+    let currentScope = 'featured';
+    let currentCat = 'all';
+
+    function applyFilter() {
+        cards.forEach(card => {
+            const isFeat = card.dataset.featured === 'true';
+            const cat = card.dataset.cat;
+            const matchScope = currentScope === 'all' || isFeat;
+            const matchCat = currentCat === 'all' || cat === currentCat;
+            card.classList.toggle('is-hidden', !(matchScope && matchCat));
+        });
+    }
+
+    scopeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            scopeBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentScope = btn.dataset.scope;
+            applyFilter();
+        });
+    });
+
+    catBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            catBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentCat = btn.dataset.category;
+            if (currentCat !== 'all') {
+                currentScope = 'all';
+                scopeBtns.forEach(b => b.classList.toggle('active', b.dataset.scope === 'all'));
+            }
+            applyFilter();
+        });
+    });
+
+    // Modal logic
+    const modal = document.getElementById('projectModal');
+    const closeBtn = document.getElementById('modalCloseBtn');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalLongDesc = document.getElementById('modalLongDesc');
+    const modalHighlights = document.getElementById('modalHighlights');
+    const modalLinks = document.getElementById('modalLinks');
+
+    function openModal(id) {
+        const p = projectsData.find(item => item.id === id);
+        if (!p) return;
+        modalTitle.textContent = p.title;
+        modalCategory.textContent = p.category;
+        modalLongDesc.textContent = p.long_desc || p.desc;
+        modalHighlights.innerHTML = (p.highlights || []).map(h => `<li>${h}</li>`).join('');
+        let linksHtml = '';
+        if (p.demo_link && !p.is_design) {
+            linksHtml += `<a href="${p.demo_link}" target="_blank" rel="noopener noreferrer" class="ms-action-link is-primary"><span>Live Site</span><span>&nearr;</span></a>`;
+        }
+        if (p.figma_link) {
+            linksHtml += `<a href="${p.figma_link}" target="_blank" rel="noopener noreferrer" class="ms-action-link is-primary"><span>View in Figma</span><span>&nearr;</span></a>`;
+        }
+        if (p.github_link) {
+            linksHtml += `<a href="${p.github_link}" target="_blank" rel="noopener noreferrer" class="ms-action-link"><span>GitHub</span><span>&nearr;</span></a>`;
+        }
+        modalLinks.innerHTML = linksHtml;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('.modal-trigger').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.dataset.projectId));
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (modal) {
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+})();
+</script>
+{% endblock %}

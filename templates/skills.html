@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Tech Stack &amp; Expertise — Siddharth M.V.{% endblock %}
+
+{% block content %}
+<div class="ms-container" style="padding-bottom: 80px;">
+
+    <header class="ms-page-header">
+        <div>
+            <span class="ms-section-kicker">CAPABILITIES</span>
+            <h1 class="ms-section-title">Technical &amp; design <span class="ms-italic">craft</span></h1>
+            <p class="ms-section-sub" style="margin-top: 10px;">
+                Languages, frameworks, mobile tooling, databases, and developer infrastructure I use to ship reliable software.
+            </p>
+        </div>
+    </header>
+
+    <div class="ms-stack-grid">
+        {% for key, cat in skill_categories.items() %}
+        <div class="ms-stack-card {% if loop.first %}is-wide{% endif %}">
+            <div class="ms-stack-head">
+                <h2 class="ms-stack-title">{{ cat.title }}</h2>
+                <span class="ms-chip">{{ "%02d"|format(loop.index) }}</span>
+            </div>
+            <div class="ms-stack-pills">
+                {% for skill in cat.skills %}
+                <span class="ms-tech-pill">{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

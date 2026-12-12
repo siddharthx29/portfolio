@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block title %}Projects — Siddharth M.V.{% endblock %}
+
+{% block content %}
+<div class="ms-container" style="padding-bottom: 80px;">
+
+    <header class="ms-page-header">
+        <div>
+            <span class="ms-section-kicker">SELECTED WORK</span>
+            <h1 class="ms-section-title">Projects &amp; <span class="ms-italic">systems</span></h1>
+            <p class="ms-section-sub" style="margin-top: 10px;">
+                Production web applications, open-source software, offline-first concepts, and Figma UI/UX design systems.
+            </p>
+        </div>
+    </header>
+
+    <!-- Category Filters -->
+    <div class="ms-control-bar">
+        <div class="ms-pill-group" role="tablist" aria-label="Filter projects by category">
+            {% for cat in categories %}
+            <button type="button" class="ms-filter-pill {% if cat.slug == 'all' %}active{% endif %}" data-filter="{{ cat.slug }}" role="tab">
+                {{ cat.name }}
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="ms-projects-grid" id="projectsGrid">
+        {% for p in projects %}
+        {% set theme_class = 'theme-default' %}
+        {% if p.id == 'ridecompare' %}{% set theme_class = 'theme-ridecompare' %}
+        {% elif p.id == 'teamnext-erp' %}{% set theme_class = 'theme-teamnext' %}
+        {% elif p.id == 'vartasetu' %}{% set theme_class = 'theme-vartasetu' %}
+        {% elif p.id == 'kocourse' %}{% set theme_class = 'theme-kocourse' %}
+        {% endif %}
+
+        <article class="ms-project-card" data-category="{{ p.category_slug }}">
+            <div class="ms-card-preview {{ theme_class }}">
+                <div class="ms-preview-top">
+                    <span class="ms-preview-index">{{ "%02d"|format(loop.index) }} / {{ p.category|upper }}</span>
+                    {% if p.is_concept %}
+                    <span class="ms-preview-status">
+                        <span class="ms-dot-concept" aria-hidden="true"></span>
+                        <span>Concept</span>
+                    </span>
+                    {% elif p.is_design %}
+                    <span class="ms-preview-status">
+                        <span class="ms-dot-design" aria-hidden="true"></span>
+                        <span>Figma</span>
+                    </span>
+                    {% elif p.demo_link %}
+                    <span class="ms-preview-status">
+                        <span class="ms-dot-live" aria-hidden="true"></span>
+                        <span>Live</span>
+                    </span>
+                    {% else %}
+                    <span class="ms-preview-status">Open Source</span>
+                    {% endif %}
+                </div>
+
+                <div class="ms-preview-visual">
+                    <div class="ms-preview-display">{{ p.title.split('–')[0].strip() }}</div>
+                    <div class="ms-preview-chips">
+                        {% for tag in p.tags[:4] %}
+                        <span class="ms-chip">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="ms-card-body">
+                <div class="ms-card-meta-row">
+                    <h2 class="ms-card-title">{{ p.title }}</h2>
+                    <span class="ms-card-cat">{{ p.category }}</span>
+                </div>
+                <p class="ms-card-desc">{{ p.desc }}</p>
+
+                <div class="ms-card-actions">
+                    {% if p.demo_link and not p.is_design %}
+                    <a href="{{ p.demo_link }}" target="_blank" rel="noopener noreferrer" class="ms-action-link is-primary">
+                        <span>Live Site</span>
+                        <span aria-hidden="true">&nearr;</span>
+                    </a>
+                    {% elif p.figma_link %}
+                    <a href="{{ p.figma_link }}" target="_blank" rel="noopener noreferrer" class="ms-action-link is-primary">
+                        <span>Figma</span>
+                        <span aria-hidden="true">&nearr;</span>
+                    </a>
+                    {% endif %}
+
+                    {% if p.github_link %}
+                    <a href="{{ p.github_link }}" target="_blank" rel="noopener noreferrer" class="ms-action-link">
+                        <span>GitHub</span>
+                        <span aria-hidden="true">&nearr;</span>
+                    </a>
+                    {% endif %}
+
+                    <button type="button" class="ms-action-link modal-trigger" data-project-id="{{ p.id }}">
+                        <span>Details</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </button>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+
+</div>
+
+<!-- Project Detail Modal -->
+<div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+        <div class="modal-head">
+            <div>
+                <span class="ms-section-kicker" id="modalCategory" style="margin-bottom: 4px;">Category</span>
+                <h2 class="ms-stack-title" id="modalTitle" style="font-size: 24px;">Project Title</h2>
+            </div>
+            <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div>
+            <div class="ms-label" style="margin-bottom: 6px;">Overview &amp; Architecture</div>
+            <p class="ms-prose" id="modalLongDesc" style="font-size: 14.5px;"></p>
+        </div>
+        <div>
+            <div class="ms-label" style="margin-bottom: 6px;">Key Highlights</div>
+            <ul class="modal-list" id="modalHighlights"></ul>
+        </div>
+        <div class="ms-card-actions" id="modalLinks"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function () {
+    const projectsData = {{ projects|tojson }};
+    const filterTabs = document.querySelectorAll('.ms-filter-pill[data-filter]');
+    const cards = document.querySelectorAll('#projectsGrid .ms-project-card');
+
+    filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            filterTabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const filter = tab.dataset.filter;
+            cards.forEach(card => {
+                const match = filter === 'all' || card.dataset.category === filter;
+                card.classList.toggle('is-hidden', !match);
+            });
+        });
+    });
+
+    const modal = document.getElementById('projectModal');
+    const closeBtn = document.getElementById('modalCloseBtn');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalLongDesc = document.getElementById('modalLongDesc');
+    const modalHighlights = document.getElementById('modalHighlights');
+    const modalLinks = document.getElementById('modalLinks');
+
+    function openModal(id) {
+        const p = projectsData.find(item => item.id === id);
+        if (!p) return;
+        modalTitle.textContent = p.title;
+        modalCategory.textContent = p.category;
+        modalLongDesc.textContent = p.long_desc || p.desc;
+        modalHighlights.innerHTML = (p.highlights || []).map(h => `<li>${h}</li>`).join('');
+        let linksHtml = '';
+        if (p.demo_link && !p.is_design) {
+            linksHtml += `<a href="${p.demo_link}" target="_blank" rel="noopener noreferrer" class="ms-action-link is-primary"><span>Live Site</span><span>&nearr;</span></a>`;
+        }
+        if (p.figma_link) {
+            linksHtml += `<a href="${p.figma_link}" target="_blank" rel="noopener noreferrer" class="ms-action-link is-primary"><span>View in Figma</span><span>&nearr;</span></a>`;
+        }
+        if (p.github_link) {
+            linksHtml += `<a href="${p.github_link}" target="_blank" rel="noopener noreferrer" class="ms-action-link"><span>GitHub</span><span>&nearr;</span></a>`;
+        }
+        modalLinks.innerHTML = linksHtml;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('.modal-trigger').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.dataset.projectId));
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (modal) {
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+})();
+</script>
+{% endblock %}
