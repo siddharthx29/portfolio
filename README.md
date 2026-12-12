@@ -1,7 +1,7 @@
-<<<<<<< HEAD
-# 💼 Personal Portfolio Website
 
-## 📌 Overview
+ 💼 Personal Portfolio Website
+
+ 📌 Overview
 
 This is my personal **Portfolio Website** developed to showcase my:
 
@@ -16,8 +16,7 @@ The portfolio acts as my **digital resume** and helps recruiters, clients, and c
 It is built using modern **Frontend Web Technologies** with a clean, responsive, and user-friendly design.
 
 ---
-
-## 🚀 Live Demo
+ 🚀 Live Demo
 
 🔗 Add your deployed link here  
 Example: In deployment
@@ -37,7 +36,7 @@ Example: In deployment
 
 ---
 
-## 🛠️ Technologies Used
+🛠️ Technologies Used
 
 - HTML5 – Structure  
 - CSS3 – Styling & Layout  
@@ -47,5 +46,3 @@ Example: In deployment
 
 ---
 =======
-# portfolio
->>>>>>> 59476f94934a10c2f6c5285dc497b6e174d945d3
